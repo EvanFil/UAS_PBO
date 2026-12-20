@@ -1,4 +1,0 @@
-rich>=13.0
-textual>=0.80
-pandas>=2.0
-numpy>=1.24
