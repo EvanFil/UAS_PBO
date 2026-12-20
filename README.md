@@ -113,24 +113,34 @@ Kunci utama gabungan `trainer_id` dan `jenis`. Tiap trainer memiliki maksimal
 dua baris statistik dan lima Evomon. Kolom `sudah_evolusi` pada tabel
 `evomon` bernilai 0 atau 1.
 
-## d. Daftar Fitur
+## d. Daftar fitur dan tangkapan layar
 
-| No | Fitur | Menu | Screenshot |
-|----|-------|------|------------|
-| 1 | Menu dan karakter ASCII | Beranda | `docs/screenshots/EvoMon-ASCII-Beranda.png` |
-| 2 | CRUD Trainer (tambah, daftar, ubah, hapus + cascade) | 2 Trainer | `docs/screenshots/02-trainer.png` |
-| 3 | CRUD Evomon (tambah Lv1, daftar, ubah nama, hapus) | 1 Tim | `docs/screenshots/EvoMon-ASCII-Tim.png` |
-| 4 | Naik level dan pulih penuh | Hasil battle | — |
-| 5 | Evolusi (min. Lv16) | Evolusi | `docs/screenshots/05-evolusi.png` |
-| 6 | Pulihkan HP (satu Evomon / satu tim) | Tim / Pulihkan | `docs/screenshots/06-pulihkan.png` |
-| 7 | Battle PvP, HP dan statistik tersimpan | Battle PvP | `docs/screenshots/07-battle-pvp.png` |
-| 8 | Battle melawan Evomon liar, hadiah coins | Battle liar | `docs/screenshots/EvoMon-ASCII-Battle.png` |
-| 9 | Statistik pemain per mode | 3 Statistik | [Statistik](docs/screenshots/Statistik.png) |
-| 10 | Notifikasi error `rich` untuk semua custom exception | semua | `docs/screenshots/11-error.png` |
+Klik nama tampilan di kolom terakhir untuk membuka gambar ukuran penuh. Setiap contoh menggunakan data permainan tersendiri.
 
-Power score = `1.5 x attack + 0.5 x max_hp + 2 x level`.
+| No. | Fitur | Cara mencoba | Tangkapan layar |
+|---|---|---|---|
+| 1 | Menu dan karakter ASCII | Pilih trainer, lalu gunakan ← dan → untuk melihat anggota tim. | [Beranda](docs/screenshots/EvoMon-ASCII-Beranda.png) |
+| 2 | Kelola trainer | Buat profil dari menu awal. Tekan **2** di beranda untuk memilih, mengganti nama, atau menghapus trainer. | [Buat profil](docs/screenshots/Nama-Trainer.png) · [Daftar trainer](docs/screenshots/Lanjutkan.png) · [Ubah nama](docs/screenshots/Ubah-Nama-Trainer.png) |
+| 3 | Kelola Evomon | Tekan **1** untuk menambah anggota pertama atau membuka tim. Pilih anggota untuk melihat detail, mengganti nama, atau menghapusnya. | [Detail tim](docs/screenshots/EvoMon-ASCII-Tim.png) |
+| 4 | Kenaikan level | Bertarung hingga EXP mencapai batas level. Max HP naik 3, Attack naik 1, dan HP kembali penuh. | [Hasil naik level](docs/screenshots/Naik-Level.png) |
+| 5 | Evolusi | Pilih **Evolusi** untuk Evomon level 16 ke atas yang belum berevolusi. Periksa perubahan atribut dan biaya 30 koin sebelum menyetujui. | [Pratinjau evolusi](docs/screenshots/Evolusi.png) |
+| 6 | Pemulihan HP | Pilih **Pulihkan** untuk seluruh tim atau tekan **H** di menu Tim untuk satu Evomon. Biayanya 10 koin per tindakan. | [Pemulihan berhasil](docs/screenshots/Pulihkan.png) |
+| 7 | Pertarungan antarpemain | Pilih **Battle PvP**, tentukan trainer lawan, lalu susun kedua tim. Level disetarakan selama duel. | [Formasi](docs/screenshots/Formasi.png) · [Arena PvP](docs/screenshots/Battle-PvP.png) |
+| 8 | Pertarungan melawan Evomon liar | Pilih **Battle liar** dan tentukan petarung. Kemenangan memberi hadiah 20 koin hingga batas saldo 100. | [Pertarungan liar](docs/screenshots/EvoMon-ASCII-Battle.png) |
+| 9 | Statistik | Tekan **3** untuk melihat jumlah kemenangan, kekalahan, dan persentase kemenangan per mode. | [Statistik pemain](docs/screenshots/Statistik.png) |
+| 10 | Penanganan kesalahan | Pilih **Pulihkan** saat HP seluruh tim sudah penuh. Aplikasi menampilkan peringatan dan saldo tetap. | [Peringatan HP penuh](docs/screenshots/HP-Penuh.png) |
 
-![Beranda](docs/screenshots/EvoMon-ASCII-Beranda.png)
+Skor kekuatan dihitung dengan rumus `1,5 × Attack + 0,5 × Max HP + 2 × level`.
+
+### Contoh pertarungan dan perkembangan Evomon
+
+| Arena PvP | Kenaikan level setelah pertarungan liar |
+|---|---|
+| ![Bara milik Boy melawan Tunas milik Sena](docs/screenshots/Battle-PvP.png) | ![Bara naik ke level 2 dan HP terisi penuh menjadi 36](docs/screenshots/Naik-Level.png) |
+
+| Pratinjau evolusi | Pemulihan tim | Pemulihan dibatalkan |
+|---|---|---|
+| ![Perubahan HP, Attack, dan saldo sebelum evolusi](docs/screenshots/Evolusi.png) | ![HP kembali penuh dan saldo berkurang 10 koin](docs/screenshots/Pulihkan.png) | ![HP sudah penuh sehingga koin tidak dipotong](docs/screenshots/HP-Penuh.png) |
 
 ## e. Pembagian Tugas
 
@@ -160,27 +170,56 @@ Nama file Python dan TCSS berikut berada di folder `evomon/`, kecuali jika jalur
 
 Setiap anggota menggunakan akun GitHub sendiri dan mengajukan pull request ke `main`. Lihat [panduan Git](PANDUAN_GIT.md) untuk urutan penggabungan.
 
-> Sesuaikan tabel ini dengan kontribusi yang sebenarnya di riwayat commit GitHub.
+## f. Instalasi dan cara menjalankan
 
-## f. Instalasi dan Menjalankan
+Gunakan **Python 3.10 atau lebih baru** dan terminal minimal 80 kolom × 24 baris. Untuk tabel lebar, gunakan 120 × 32. Pilih salah satu cara mengambil proyek, lalu ikuti petunjuk untuk sistem operasi yang digunakan.
 
-Ekstrak ZIP ke folder terpisah. Buka folder yang langsung berisi
-`requirements.txt` dan paket `evomon`. Jika ingin memakai progres lokal yang lebih baru,
-salin database lokal ke folder hasil ekstraksi saat game tertutup.
-Pilih perintah aktivasi sesuai sistem operasi.
+### 1. Ambil proyek
+
+**Dengan Git**, jalankan dua perintah berikut di Terminal atau Command Prompt.
 
 ```bash
-cd Evomon-Ringkas
+git clone https://github.com/EvanFil/UAS_PBO.git
+cd UAS_PBO
+```
 
-python -m venv venv
-venv\Scripts\activate          # Windows
-source venv/bin/activate       # Linux / macOS
+**Dengan ZIP**, pilih **Code → Download ZIP** di GitHub, ekstrak arsip, lalu buka terminal di folder hasil ekstraksi (biasanya `UAS_PBO-main`). Jika sudah punya salinan proyek, langsung buka folder tersebut.
 
-pip install -r requirements.txt
+Pastikan `requirements.txt` dan folder `evomon/` terlihat saat menjalankan `ls` di macOS/Linux atau `dir` di Windows.
+
+### 2. Pasang dependensi dan jalankan
+
+**macOS dan Linux** · Terminal
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m evomon
 ```
 
-Database `evomon.db` dibuat otomatis di folder tempat aplikasi dijalankan.
+**Windows** · Command Prompt (CMD)
+
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m evomon
+```
+
+Menu awal akan muncul. Pilih **Mulai Permainan Baru**, masukkan nama trainer, lalu pilih **Tambah Evomon**. Tekan **Q** di menu awal atau beranda untuk keluar. SQLite membuat `evomon.db` secara otomatis di folder kerja. Jalankan game dari folder yang sama agar progres tetap terbaca.
+
+### 3. Buka kembali atau jalankan pengujian
+
+Pada sesi terminal baru, buka folder proyek dan aktifkan kembali lingkungan dengan `source .venv/bin/activate` (macOS/Linux) atau `.venv\Scripts\activate.bat` (CMD). Jalankan `python -m evomon` untuk bermain. Untuk menguji aplikasi, jalankan perintah berikut saat game ditutup.
+
+```bash
+python -m unittest discover -s tests
+```
+
+Pengujian menggunakan database sementara. Ketik `deactivate` untuk keluar dari lingkungan virtual.
+
+## Panduan bermain
 
 ### Menu awal
 
@@ -265,7 +304,6 @@ Gunakan terminal minimal 80 kolom × 24 baris. Untuk tabel lebar, gunakan 120 ×
   Perubahan HP dan saldo disimpan dalam satu transaksi SQLite.
 - **1** Tambah Evomon atau Tim, **2** Buat Trainer atau Trainer, **3** Statistik, **Q** keluar. Tombol **1** dan **3** aktif setelah ada trainer.
 - Di Tim, **C** menampilkan jalur evolusi, **Enter** membuka aksi, dan **E** menambah Evomon.
-- Jalankan `python -m unittest discover -s tests` untuk menguji navigasi dan battle dengan database sementara.
 
 ## Alur kode saat bermain
 
@@ -279,7 +317,7 @@ Gunakan terminal minimal 80 kolom × 24 baris. Untuk tabel lebar, gunakan 120 ×
 ## Struktur Proyek
 
 ```
-Evomon-Ringkas/
+UAS_PBO/
 |- evomon/
 |  |- __main__.py     # titik masuk: python -m evomon
 |  |- exceptions.py
@@ -294,6 +332,8 @@ Evomon-Ringkas/
 |  |- style.tcss      # tata letak dan warna
 |  |- sprites.py      # karakter ASCII
 |  '- model/ (evomon.py, battle.py)
+|- tests/
+|- PANDUAN_GIT.md
 |- docs/screenshots/
 |- requirements.txt
 |- .gitignore
